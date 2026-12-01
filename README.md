@@ -58,15 +58,13 @@ Bug reports and ideas are welcome in [issues](https://github.com/yeaske/modelana
 
 ## Releasing
 
-Bump the version in `package.json`, `server.json` (twice) and `src/server.js`; `npm test` checks they agree. Then:
+Bump the version in `package.json`, `server.json` (twice) and `src/server.js` (`npm test` checks they agree), merge, then tag the release:
 
 ```bash
-npm publish
-mcp-publisher login github
-mcp-publisher publish
+git tag v0.1.4 && git push origin v0.1.4
 ```
 
-The second step lists the new version in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.yeaske/modelanalyzer-mcp`.
+The [Publish workflow](.github/workflows/publish.yml) then publishes the package to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers) (no token; npm adds a provenance attestation linking the package to the exact commit) and lists the new version in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.yeaske/modelanalyzer-mcp`. The tag must match the version in `package.json`.
 
 ## License
 
