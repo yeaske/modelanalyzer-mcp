@@ -47,7 +47,7 @@ function tool(fn) {
   };
 }
 
-const server = new McpServer({ name: "modelanalyzer", version: "0.1.3" });
+const server = new McpServer({ name: "modelanalyzer", version: "0.1.4" });
 const readOnly = { readOnlyHint: true, openWorldHint: true };
 
 server.registerTool(
